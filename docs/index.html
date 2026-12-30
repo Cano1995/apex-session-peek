@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Session Peek — Oracle APEX developer toolbar extension</title>
+<meta name="description" content="Edge/Chrome extension for Oracle APEX developers: inspect page and application items, Interactive Grids and Reports, JS/CSS load errors and Ajax calls from the developer toolbar.">
+<link rel="icon" href="logo-300.png">
+<style>
+  :root { --fg: #1d2127; --fg2: #5d6470; --bd: #e1e3e6; --bg2: #f6f7f9; --ac: #0b62c4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--fg); background: #fff; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  a { color: var(--ac); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--bd); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  header img { width: 32px; height: 32px; }
+  header b { font-size: 17px; flex: 1; }
+  .lang button { border: 1px solid var(--bd); background: #fff; color: var(--fg2); padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .lang button:first-child { border-radius: 4px 0 0 4px; }
+  .lang button:last-child { border-radius: 0 4px 4px 0; border-left: 0; }
+  .lang button.on { background: var(--bg2); color: var(--fg); font-weight: 600; }
+  .hero { padding: 56px 0 32px; display: grid; grid-template-columns: 1fr 120px; gap: 32px; align-items: center; }
+  .hero h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+  .hero p { color: var(--fg2); font-size: 18px; margin: 0 0 24px; max-width: 640px; }
+  .hero img { width: 120px; height: 120px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 9px 18px; border-radius: 5px; border: 1px solid var(--bd); color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.main { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .btn:hover { filter: brightness(.96); }
+  .shot { margin: 8px 0 48px; border: 1px solid var(--bd); border-radius: 6px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+  .shot img, .grid img { display: block; width: 100%; height: auto; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  section { padding: 8px 0 40px; }
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .feat div { border: 1px solid var(--bd); border-radius: 6px; padding: 16px 18px; }
+  .feat h3 { margin: 0 0 6px; font-size: 16px; }
+  .feat p { margin: 0; color: var(--fg2); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid figure { margin: 0; border: 1px solid var(--bd); border-radius: 6px; overflow: hidden; }
+  .grid figcaption { padding: 8px 12px; font-size: 14px; color: var(--fg2); border-top: 1px solid var(--bd); }
+  ol { padding-left: 22px; margin: 0; }
+  ol li { margin-bottom: 6px; }
+  code { background: var(--bg2); border: 1px solid var(--bd); border-radius: 3px; padding: 0 5px; font-size: 14px; }
+  .note { color: var(--fg2); font-size: 15px; margin-top: 14px; }
+  footer { border-top: 1px solid var(--bd); color: var(--fg2); font-size: 14px; padding: 20px 0 32px; }
+  footer p { margin: 4px 0; }
+  body.es [data-l="en"], body.en [data-l="es"] { display: none !important; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+    .hero img { display: none; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="en">
+<header><div class="wrap">
+  <img src="logo-300.png" alt="">
+  <b>APEX Session Peek</b>
+  <div class="lang"><button type="button" data-set="es">ES</button><button type="button" data-set="en">EN</button></div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1 data-l="en">See what your Oracle APEX page really holds</h1>
+      <h1 data-l="es">Mirá lo que realmente tiene tu página de Oracle APEX</h1>
+      <p data-l="en">A browser extension that adds a <b>Session Peek</b> button to the APEX developer toolbar. Compare browser
+        and server values, read Interactive Grid and Report data, find files that failed to load and follow every Ajax call.</p>
+      <p data-l="es">Una extensión del navegador que agrega un botón <b>Session Peek</b> a la barra de desarrollo de APEX.
+        Compará los valores del navegador y del servidor, leé los datos de Interactive Grids y Reports, encontrá archivos
+        que no cargaron y seguí cada llamada Ajax.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/Cano1995/apex-session-peek/releases/latest"><span data-l="en">Download .zip</span><span data-l="es">Descargar .zip</span></a>
+        <a class="btn" href="https://github.com/Cano1995/apex-session-peek"><span data-l="en">Source on GitHub</span><span data-l="es">Código en GitHub</span></a>
+      </div>
+    </div>
+    <img src="logo-300.png" alt="APEX Session Peek">
+  </div>
+
+  <div class="shot">
+    <img data-l="en" src="screenshots/en-1-page.png" alt="Page tab: browser and server values side by side">
+    <img data-l="es" src="screenshots/es-1-pagina.png" alt="Pestaña Página: valores del navegador y del servidor">
+  </div>
+
+  <section>
+    <h2 data-l="en">What it shows</h2>
+    <h2 data-l="es">Qué muestra</h2>
+    <div class="feat">
+      <div>
+        <h3 data-l="en">Page</h3><h3 data-l="es">Página</h3>
+        <p data-l="en">Every page item with its browser value next to its server session value. Differences are highlighted. Double-click a value to change it and fire its Dynamic Actions.</p>
+        <p data-l="es">Cada item con su valor en el navegador junto al de la sesión del servidor. Marca las diferencias. Con doble clic se cambia un valor y corren sus Dynamic Actions.</p>
+      </div>
+      <div>
+        <h3 data-l="en">Application</h3><h3 data-l="es">Aplicación</h3>
+        <p data-l="en">Application items and their session values, read from the App Builder session state.</p>
+        <p data-l="es">Los items de aplicación con su valor de sesión, leídos del estado de sesión del App Builder.</p>
+      </div>
+      <div>
+        <h3>Grids / IR</h3>
+        <p data-l="en">Changed and selected Interactive Grid rows. Interactive Report saved report, filters, sort and rows by column, including hidden items and hidden rows.</p>
+        <p data-l="es">Filas modificadas y seleccionadas de los Interactive Grids. Del Interactive Report, el reporte guardado, los filtros, el orden y las filas por columna, con items y filas ocultas.</p>
+      </div>
+      <div>
+        <h3>JS / CSS</h3>
+        <p data-l="en">Libraries and versions, every file with its load status (OK, 404, failed, wrong type) and the JavaScript errors of the page.</p>
+        <p data-l="es">Librerías y versiones, cada archivo con su estado de carga (OK, 404, falló, tipo incorrecto) y los errores de JavaScript de la página.</p>
+      </div>
+      <div>
+        <h3>Ajax</h3>
+        <p data-l="en">Each <code>apex.server.process</code> and plugin call with its request, response, status and time.</p>
+        <p data-l="es">Cada llamada a <code>apex.server.process</code> y a plugins con su petición, respuesta, estado y tiempo.</p>
+      </div>
+      <div>
+        <h3 data-l="en">Built for daily use</h3><h3 data-l="es">Para el uso diario</h3>
+        <p data-l="en">Filters, one-click copy, copy a tab as JSON, modal dialog support, light and dark theme, English and Spanish.</p>
+        <p data-l="es">Filtros, copia con un clic, copia de la pestaña como JSON, diálogos modales, tema claro y oscuro, español e inglés.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <figure>
+        <a data-l="en" href="screenshots/en-2-grids-ir.png" target="_blank"><img src="screenshots/en-2-grids-ir.png" alt="Grids / IR tab"></a><a data-l="es" href="screenshots/es-2-grids-ir.png" target="_blank"><img src="screenshots/es-2-grids-ir.png" alt="Pestaña Grids / IR"></a>
+        <figcaption>Grids / IR</figcaption>
+      </figure>
+      <figure>
+        <a data-l="en" href="screenshots/en-3-js-css.png" target="_blank"><img src="screenshots/en-3-js-css.png" alt="JS / CSS tab"></a><a data-l="es" href="screenshots/es-3-js-css.png" target="_blank"><img src="screenshots/es-3-js-css.png" alt="Pestaña JS / CSS"></a>
+        <figcaption>JS / CSS</figcaption>
+      </figure>
+      <figure>
+        <a data-l="en" href="screenshots/en-4-ajax-dark.png" target="_blank"><img src="screenshots/en-4-ajax-dark.png" alt="Ajax tab, dark theme"></a><a data-l="es" href="screenshots/es-4-ajax-oscuro.png" target="_blank"><img src="screenshots/es-4-ajax-oscuro.png" alt="Pestaña Ajax, tema oscuro"></a>
+        <figcaption><span data-l="en">Ajax (dark theme)</span><span data-l="es">Ajax (tema oscuro)</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-l="en">Install</h2>
+    <h2 data-l="es">Instalación</h2>
+    <ol data-l="en">
+      <li>Download the <code>.zip</code> from <a href="https://github.com/Cano1995/apex-session-peek/releases/latest">Releases</a> and unzip it in a folder you will keep.</li>
+      <li>Open <code>edge://extensions</code> (Edge) or <code>chrome://extensions</code> (Chrome).</li>
+      <li>Turn on <b>Developer mode</b>.</li>
+      <li>Click <b>Load unpacked</b> and select the unzipped folder.</li>
+    </ol>
+    <ol data-l="es">
+      <li>Descargá el <code>.zip</code> desde <a href="https://github.com/Cano1995/apex-session-peek/releases/latest">Releases</a> y descomprimilo en una carpeta que no vayas a borrar.</li>
+      <li>Abrí <code>edge://extensions</code> (Edge) o <code>chrome://extensions</code> (Chrome).</li>
+      <li>Activá el <b>Modo de desarrollador</b>.</li>
+      <li>Hacé clic en <b>Cargar desempaquetada</b> y elegí la carpeta descomprimida.</li>
+    </ol>
+    <p class="note" data-l="en">Then run any page from the App Builder and click <b>Session Peek</b> in the developer toolbar. Server and application values need an open App Builder session.</p>
+    <p class="note" data-l="es">Después ejecutá cualquier página desde el App Builder y hacé clic en <b>Session Peek</b> en la barra de desarrollo. Los valores del servidor y de aplicación necesitan una sesión del App Builder abierta.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p data-l="en">No data is collected or sent anywhere: everything stays in your browser. <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/Cano1995/apex-session-peek/blob/main/LICENSE">Apache License 2.0</a></p>
+  <p data-l="es">No se recopila ni se envía ningún dato: todo queda en tu navegador. <a href="privacy.html">Política de privacidad</a> · <a href="https://github.com/Cano1995/apex-session-peek/blob/main/LICENSE">Licencia Apache 2.0</a></p>
+  <p data-l="en">Independent tool, not affiliated with, endorsed or sponsored by Oracle. Oracle and APEX are trademarks of their respective owners.</p>
+  <p data-l="es">Herramienta independiente, no afiliada, respaldada ni patrocinada por Oracle. Oracle y APEX son marcas de sus respectivos propietarios.</p>
+</div></footer>
+
+<script>
+  // Idioma: el del navegador al entrar, y el que elija el usuario con los botones ES / EN
+  function setLang(l) {
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.set); }; });
+  setLang(/^es/i.test(navigator.language || '') ? 'es' : 'en');
+</script>
+</body>
+</html>

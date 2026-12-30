@@ -7,7 +7,7 @@ Works in Microsoft Edge and Google Chrome (Manifest V3). Tested with APEX 24.2.
 
 [Español más abajo](#español)
 
-![Page tab](store/screenshots/en-1-page.png)
+![Page tab](docs/screenshots/en-1-page.png)
 
 ## Features
 
@@ -26,7 +26,7 @@ Works in Microsoft Edge and Google Chrome (Manifest V3). Tested with APEX 24.2.
 
 | Grids / IR | JS / CSS | Ajax |
 |---|---|---|
-| ![Grids / IR](store/screenshots/en-2-grids-ir.png) | ![JS / CSS](store/screenshots/en-3-js-css.png) | ![Ajax](store/screenshots/en-4-ajax-dark.png) |
+| ![Grids / IR](docs/screenshots/en-2-grids-ir.png) | ![JS / CSS](docs/screenshots/en-3-js-css.png) | ![Ajax](docs/screenshots/en-4-ajax-dark.png) |
 
 ## Install
 
@@ -65,7 +65,7 @@ página que estás probando.
 
 Funciona en Microsoft Edge y Google Chrome (Manifest V3). Probada con APEX 24.2.
 
-![Pestaña Página](store/screenshots/es-1-pagina.png)
+![Pestaña Página](docs/screenshots/es-1-pagina.png)
 
 ### Qué muestra
 
