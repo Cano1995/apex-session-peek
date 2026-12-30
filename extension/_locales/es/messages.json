@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "APEX Session Peek"
+  },
+  "extDescription": {
+    "message": "Agrega un botón a la barra de desarrollo de APEX para ver items de página y de aplicación, Interactive Grids y llamadas Ajax."
+  }
+}
